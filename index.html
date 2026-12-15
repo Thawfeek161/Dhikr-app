@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="en">
@@ -6,89 +8,417 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#09251e">
+<meta name="theme-color" content="#071f19">
 
 <title>Dhikr | Remember Allah</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 
-*{box-sizing:border-box}
+:root {
 
-body{
+  --bg: #071f19;
 
-margin:0;min-height:100vh;
+  --panel: #102e25;
 
-background:#09251e;color:#f5ecd9;
+  --gold: #d9bd7a;
 
-font-family:-apple-system,sans-serif;
+  --cream: #f4f0e5;
 
-text-align:center;padding:25px 18px
+  --muted: #9eafa5;
 
-}
-
-header{padding:25px 0}
-
-h1{color:#d7bd83;font-size:30px;margin:0}
-
-.subtitle{color:#b9c9bd;font-size:13px;margin-top:8px}
-
-select{
-
-width:100%;max-width:340px;padding:14px;
-
-border-radius:12px;border:1px solid #527365;
-
-background:#173c30;color:white;font-size:16px;margin:20px 0
+  --line: rgba(217,189,122,.2);
 
 }
 
-.arabic{font-size:34px;color:#e5cc91;margin:25px 0 8px;direction:rtl}
+* {
 
-.translation{color:#b9c9bd}
-
-.counter{font-size:68px;font-weight:300;margin:25px 0 5px;font-variant-numeric:tabular-nums}
-
-.target{color:#b9c9bd;font-size:14px}
-
-.progress{height:6px;background:#254b3e;border-radius:10px;max-width:270px;margin:22px auto;overflow:hidden}
-
-#bar{height:100%;width:0;background:#d7bd83;transition:width .2s}
-
-.bead{
-
-width:175px;height:175px;border-radius:50%;
-
-border:3px solid #d7bd83;
-
-background:radial-gradient(circle at 35% 30%,#386b50,#102f24 70%);
-
-color:#f5ecd9;font-size:19px;font-weight:600;
-
-margin:10px auto 22px;
-
-box-shadow:0 0 30px #d7bd8320;
-
-cursor:pointer;touch-action:manipulation
+  box-sizing: border-box;
 
 }
 
-.bead:active{transform:scale(.96)}
+body {
 
-.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  margin: 0;
 
-.small{
+  min-height: 100vh;
 
-padding:12px 18px;border-radius:10px;
+  padding: 28px 16px;
 
-border:1px solid #668675;background:#173c30;
+  display: flex;
 
-color:#f5ecd9;font-size:14px
+  justify-content: center;
+
+  align-items: center;
+
+  font-family: 'DM Sans', sans-serif;
+
+  color: var(--cream);
+
+  background:
+
+    radial-gradient(ellipse at 50% 0%, #1c4937 0%, transparent 55%),
+
+    var(--bg);
 
 }
 
-footer{color:#8ca79a;font-size:12px;margin-top:45px}
+.app {
+
+  width: 100%;
+
+  max-width: 440px;
+
+  padding: 30px 23px;
+
+  border: 1px solid var(--line);
+
+  border-radius: 28px;
+
+  background: linear-gradient(160deg, rgba(24,62,47,.96), rgba(10,36,28,.98));
+
+  box-shadow: 0 25px 70px rgba(0,0,0,.35);
+
+}
+
+header {
+
+  text-align: center;
+
+  margin-bottom: 30px;
+
+}
+
+.brand {
+
+  color: var(--gold);
+
+  font-size: 29px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+}
+
+.tagline {
+
+  margin-top: 7px;
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  color: var(--muted);
+
+  text-transform: uppercase;
+
+}
+
+.divider {
+
+  width: 48px;
+
+  height: 2px;
+
+  background: var(--gold);
+
+  margin: 19px auto 0;
+
+  opacity: .7;
+
+}
+
+.section-label {
+
+  display: block;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 10px;
+
+}
+
+select {
+
+  width: 100%;
+
+  padding: 15px;
+
+  border: 1px solid var(--line);
+
+  border-radius: 13px;
+
+  background: #0b291f;
+
+  color: var(--cream);
+
+  font-size: 15px;
+
+  font-family: inherit;
+
+  outline: none;
+
+}
+
+.dhikr-card {
+
+  text-align: center;
+
+  padding: 27px 12px 20px;
+
+  margin-top: 19px;
+
+  border: 1px solid rgba(255,255,255,.07);
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,.025);
+
+}
+
+.arabic {
+
+  font-family: 'Amiri', serif;
+
+  font-size: 43px;
+
+  line-height: 1.7;
+
+  color: var(--gold);
+
+  direction: rtl;
+
+}
+
+.translation {
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  margin-top: 5px;
+
+}
+
+.counter-area {
+
+  text-align: center;
+
+  padding: 24px 0 5px;
+
+}
+
+.count {
+
+  font-size: 76px;
+
+  line-height: 1.1;
+
+  font-weight: 600;
+
+  letter-spacing: -3px;
+
+  color: var(--cream);
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+.target-text {
+
+  margin-top: 8px;
+
+  font-size: 13px;
+
+  color: var(--muted);
+
+}
+
+.progress-track {
+
+  height: 6px;
+
+  background: rgba(255,255,255,.1);
+
+  border-radius: 20px;
+
+  margin: 22px 0 27px;
+
+  overflow: hidden;
+
+}
+
+.progress-fill {
+
+  height: 100%;
+
+  width: 0%;
+
+  background: linear-gradient(90deg, #a98b4c, #ecd79c);
+
+  border-radius: 20px;
+
+  transition: width .35s ease;
+
+}
+
+.tap-button {
+
+  width: 155px;
+
+  height: 155px;
+
+  border-radius: 50%;
+
+  border: 1px solid #f0d99f;
+
+  background: linear-gradient(145deg, #e8d49d, #c5a65f);
+
+  color: #173326;
+
+  font-family: inherit;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  box-shadow: 0 9px 30px rgba(0,0,0,.25),
+
+              inset 0 2px 5px rgba(255,255,255,.4);
+
+  transition: transform .12s, box-shadow .12s;
+
+}
+
+.tap-button:active {
+
+  transform: scale(.95);
+
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+
+}
+
+.tap-hint {
+
+  font-size: 11px;
+
+  color: var(--muted);
+
+  margin-top: 13px;
+
+}
+
+.message {
+
+  min-height: 22px;
+
+  margin-top: 16px;
+
+  color: var(--gold);
+
+  font-size: 13px;
+
+  text-align: center;
+
+}
+
+.controls {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 16px;
+
+}
+
+.control-button {
+
+  padding: 13px 9px;
+
+  border: 1px solid var(--line);
+
+  border-radius: 12px;
+
+  color: var(--cream);
+
+  background: rgba(255,255,255,.035);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+}
+
+.control-button:active {
+
+  background: rgba(255,255,255,.1);
+
+}
+
+footer {
+
+  text-align: center;
+
+  border-top: 1px solid var(--line);
+
+  margin-top: 27px;
+
+  padding-top: 19px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.8;
+
+}
+
+@media(max-width:360px) {
+
+  .app {
+
+    padding: 24px 16px;
+
+  }
+
+  .arabic {
+
+    font-size: 36px;
+
+  }
+
+  .tap-button {
+
+    width: 140px;
+
+    height: 140px;
+
+  }
+
+}
 
 </style>
 
@@ -96,153 +426,369 @@ footer{color:#8ca79a;font-size:12px;margin-top:45px}
 
 <body>
 
-<header>
+<main class="app">
 
-<h1>Dhikr</h1>
+  <header>
 
-<div class="subtitle">A moment to remember Allah</div>
+    <div class="brand">Dhikr</div>
 
-</header>
+    <div class="tagline">A moment of remembrance</div>
 
-<select id="dhikr" onchange="changeDhikr()">
+    <div class="divider"></div>
 
-<option value="0">SubhanAllah</option>
+  </header>
 
-<option value="1">Alhamdulillah</option>
+  <label class="section-label" for="dhikr">Choose your Dhikr</label>
 
-<option value="2">Allahu Akbar</option>
+  <select id="dhikr" onchange="changeDhikr()">
 
-<option value="3">Astaghfirullah</option>
+    <option value="0">SubhanAllah</option>
 
-<option value="4">Salawat</option>
+    <option value="1">Alhamdulillah</option>
 
-</select>
+    <option value="2">Allahu Akbar</option>
 
-<div class="arabic" id="arabic">سُبْحَانَ اللَّهِ</div>
+    <option value="3">Astaghfirullah</option>
 
-<div class="translation" id="translation">Glory be to Allah</div>
+    <option value="4">Salawat</option>
 
-<div class="counter" id="count">0</div>
+  </select>
 
-<div class="target">Target: <span id="goal">33</span></div>
+  <section class="dhikr-card">
 
-<div class="progress"><div id="bar"></div></div>
+    <div class="arabic" id="arabic"></div>
 
-<button class="bead" onclick="increment()">TAP TO<br>COUNT</button>
+    <div class="translation" id="translation"></div>
 
-<div class="controls">
+  </section>
 
-<button class="small" onclick="setTarget()">Set target</button>
+  <section class="counter-area">
 
-<button class="small" onclick="resetCount()">Reset</button>
+    <div class="count" id="count">0</div>
 
-<button class="small" onclick="toggleVibration()" id="vibration">Vibration: ON</button>
+    <div class="target-text" id="target">Target: 33</div>
 
-</div>
+    <div class="progress-track">
 
-<footer>Remember Allah in every moment.</footer>
+      <div class="progress-fill" id="progress"></div>
+
+    </div>
+
+    <button class="tap-button" onclick="increment()">
+
+      TAP TO<br>COUNT
+
+    </button>
+
+    <div class="tap-hint">Tap once for each remembrance</div>
+
+  </section>
+
+  <div class="message" id="message" aria-live="polite"></div>
+
+  <div class="controls">
+
+    <button class="control-button" onclick="setTarget()">Change Target</button>
+
+    <button class="control-button" onclick="resetCount()">Reset Count</button>
+
+    <button class="control-button" onclick="toggleVibration()" id="vibrationBtn">Vibration: ON</button>
+
+    <button class="control-button" onclick="showProgress()">My Progress</button>
+
+  </div>
+
+  <footer>
+
+    Remember Allah in every moment.<br>
+
+    May your heart find peace in His remembrance.
+
+  </footer>
+
+</main>
 
 <script>
 
-const adhkar=[
+const adhkar = [
 
-["سُبْحَانَ اللَّهِ","Glory be to Allah"],
+  {
 
-["الْحَمْدُ لِلَّهِ","All praise belongs to Allah"],
+    name: "SubhanAllah",
 
-["اللَّهُ أَكْبَرُ","Allah is the Greatest"],
+    arabic: "سُبْحَانَ اللَّهِ",
 
-["أَسْتَغْفِرُ اللَّهَ","I seek forgiveness from Allah"],
+    translation: "Glory be to Allah."
 
-["اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ","O Allah, send blessings upon Muhammad"]
+  },
+
+  {
+
+    name: "Alhamdulillah",
+
+    arabic: "الْحَمْدُ لِلَّهِ",
+
+    translation: "All praise is due to Allah."
+
+  },
+
+  {
+
+    name: "Allahu Akbar",
+
+    arabic: "اللَّهُ أَكْبَرُ",
+
+    translation: "Allah is the Greatest."
+
+  },
+
+  {
+
+    name: "Astaghfirullah",
+
+    arabic: "أَسْتَغْفِرُ اللَّهَ",
+
+    translation: "I seek forgiveness from Allah."
+
+  },
+
+  {
+
+    name: "Salawat",
+
+    arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",
+
+    translation: "O Allah, send blessings upon Muhammad."
+
+  }
 
 ];
 
-let counts=JSON.parse(localStorage.getItem("dhikrCounts")||"[0,0,0,0,0]");
+function loadData(key, fallback) {
 
-let targets=JSON.parse(localStorage.getItem("dhikrTargets")||"[33,33,33,100,100]");
+  try {
 
-let selected=0;
+    const value = JSON.parse(localStorage.getItem(key));
 
-let vibration=true;
+    return Array.isArray(value) && value.length === 5
 
-function save(){
+      ? value : fallback;
 
-localStorage.setItem("dhikrCounts",JSON.stringify(counts));
+  } catch {
 
-localStorage.setItem("dhikrTargets",JSON.stringify(targets));
+    return fallback;
 
-}
-
-function update(){
-
-document.getElementById("count").textContent=counts[selected];
-
-document.getElementById("goal").textContent=targets[selected];
-
-document.getElementById("arabic").textContent=adhkar[selected][0];
-
-document.getElementById("translation").textContent=adhkar[selected][1];
-
-document.getElementById("bar").style.width=
-
-Math.min(100,counts[selected]/targets[selected]*100)+"%";
+  }
 
 }
 
-function increment(){
+let counts = loadData("dhikrCounts", [0,0,0,0,0]);
 
-counts[selected]++;
+let targets = loadData("dhikrTargets", [33,33,33,100,100]);
 
-save();
+let selected = 0;
 
-update();
+let vibration = true;
 
-if(vibration&&navigator.vibrate)navigator.vibrate(20);
+let advanceTimer = null;
 
-}
+function save() {
 
-function changeDhikr(){
+  localStorage.setItem("dhikrCounts", JSON.stringify(counts));
 
-selected=Number(document.getElementById("dhikr").value);
-
-update();
+  localStorage.setItem("dhikrTargets", JSON.stringify(targets));
 
 }
 
-function resetCount(){
+function update() {
 
-if(confirm("Reset this Dhikr counter?")){
+  const item = adhkar[selected];
 
-counts[selected]=0;save();update();
+  document.getElementById("dhikr").value = selected;
+
+  document.getElementById("arabic").textContent = item.arabic;
+
+  document.getElementById("translation").textContent = item.translation;
+
+  document.getElementById("count").textContent = counts[selected];
+
+  document.getElementById("target").textContent =
+
+    "Target: " + targets[selected];
+
+  const percentage = Math.min(
+
+    (counts[selected] / targets[selected]) * 100,
+
+    100
+
+  );
+
+  document.getElementById("progress").style.width =
+
+    percentage + "%";
 
 }
 
-}
+function advanceDhikr() {
 
-function setTarget(){
+  clearTimeout(advanceTimer);
 
-let value=prompt("Enter your Dhikr target:",targets[selected]);
+  selected = (selected + 1) % adhkar.length;
 
-if(value===null)return;
+  document.getElementById("message").textContent =
 
-let n=Number(value);
+    "Next: " + adhkar[selected].name;
 
-if(Number.isInteger(n)&&n>0&&n<=1000000){
-
-targets[selected]=n;save();update();
-
-}else alert("Enter a valid positive number.");
+  update();
 
 }
 
-function toggleVibration(){
+function increment() {
 
-vibration=!vibration;
+  if (counts[selected] >= targets[selected]) {
 
-document.getElementById("vibration").textContent=
+    advanceDhikr();
 
-"Vibration: "+(vibration?"ON":"OFF");
+    return;
+
+  }
+
+  counts[selected]++;
+
+  save();
+
+  update();
+
+  if (vibration && navigator.vibrate) {
+
+    navigator.vibrate(20);
+
+  }
+
+  if (counts[selected] === targets[selected]) {
+
+    const completed = selected;
+
+    document.getElementById("message").textContent =
+
+      "Target completed. Alhamdulillah.";
+
+    advanceTimer = setTimeout(function() {
+
+      if (
+
+        selected === completed &&
+
+        counts[completed] >= targets[completed]
+
+      ) {
+
+        advanceDhikr();
+
+      }
+
+    }, 900);
+
+  } else {
+
+    document.getElementById("message").textContent = "";
+
+  }
+
+}
+
+function changeDhikr() {
+
+  clearTimeout(advanceTimer);
+
+  selected = Number(document.getElementById("dhikr").value);
+
+  document.getElementById("message").textContent = "";
+
+  update();
+
+}
+
+function resetCount() {
+
+  if (confirm("Reset this Dhikr count?")) {
+
+    clearTimeout(advanceTimer);
+
+    counts[selected] = 0;
+
+    save();
+
+    document.getElementById("message").textContent = "";
+
+    update();
+
+  }
+
+}
+
+function setTarget() {
+
+  const value = prompt(
+
+    "Enter your target:",
+
+    targets[selected]
+
+  );
+
+  if (value === null) return;
+
+  const number = Number(value);
+
+  if (Number.isInteger(number) && number > 0) {
+
+    clearTimeout(advanceTimer);
+
+    targets[selected] = number;
+
+    counts[selected] = 0;
+
+    save();
+
+    document.getElementById("message").textContent =
+
+      "New target saved.";
+
+    update();
+
+  } else {
+
+    alert("Please enter a valid positive number.");
+
+  }
+
+}
+
+function toggleVibration() {
+
+  vibration = !vibration;
+
+  document.getElementById("vibrationBtn").textContent =
+
+    "Vibration: " + (vibration ? "ON" : "OFF");
+
+}
+
+function showProgress() {
+
+  let summary = "Your Dhikr Progress\n\n";
+
+  adhkar.forEach(function(item, index) {
+
+    summary += item.name + ": " +
+
+      counts[index] + " / " + targets[index] + "\n";
+
+  });
+
+  alert(summary);
 
 }
 
