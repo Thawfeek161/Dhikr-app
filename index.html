@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#09251e">
+
+<title>Dhikr | Remember Allah</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+margin:0;min-height:100vh;
+
+background:#09251e;color:#f5ecd9;
+
+font-family:-apple-system,sans-serif;
+
+text-align:center;padding:25px 18px
+
+}
+
+header{padding:25px 0}
+
+h1{color:#d7bd83;font-size:30px;margin:0}
+
+.subtitle{color:#b9c9bd;font-size:13px;margin-top:8px}
+
+select{
+
+width:100%;max-width:340px;padding:14px;
+
+border-radius:12px;border:1px solid #527365;
+
+background:#173c30;color:white;font-size:16px;margin:20px 0
+
+}
+
+.arabic{font-size:34px;color:#e5cc91;margin:25px 0 8px;direction:rtl}
+
+.translation{color:#b9c9bd}
+
+.counter{font-size:68px;font-weight:300;margin:25px 0 5px;font-variant-numeric:tabular-nums}
+
+.target{color:#b9c9bd;font-size:14px}
+
+.progress{height:6px;background:#254b3e;border-radius:10px;max-width:270px;margin:22px auto;overflow:hidden}
+
+#bar{height:100%;width:0;background:#d7bd83;transition:width .2s}
+
+.bead{
+
+width:175px;height:175px;border-radius:50%;
+
+border:3px solid #d7bd83;
+
+background:radial-gradient(circle at 35% 30%,#386b50,#102f24 70%);
+
+color:#f5ecd9;font-size:19px;font-weight:600;
+
+margin:10px auto 22px;
+
+box-shadow:0 0 30px #d7bd8320;
+
+cursor:pointer;touch-action:manipulation
+
+}
+
+.bead:active{transform:scale(.96)}
+
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+.small{
+
+padding:12px 18px;border-radius:10px;
+
+border:1px solid #668675;background:#173c30;
+
+color:#f5ecd9;font-size:14px
+
+}
+
+footer{color:#8ca79a;font-size:12px;margin-top:45px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Dhikr</h1>
+
+<div class="subtitle">A moment to remember Allah</div>
+
+</header>
+
+<select id="dhikr" onchange="changeDhikr()">
+
+<option value="0">SubhanAllah</option>
+
+<option value="1">Alhamdulillah</option>
+
+<option value="2">Allahu Akbar</option>
+
+<option value="3">Astaghfirullah</option>
+
+<option value="4">Salawat</option>
+
+</select>
+
+<div class="arabic" id="arabic">سُبْحَانَ اللَّهِ</div>
+
+<div class="translation" id="translation">Glory be to Allah</div>
+
+<div class="counter" id="count">0</div>
+
+<div class="target">Target: <span id="goal">33</span></div>
+
+<div class="progress"><div id="bar"></div></div>
+
+<button class="bead" onclick="increment()">TAP TO<br>COUNT</button>
+
+<div class="controls">
+
+<button class="small" onclick="setTarget()">Set target</button>
+
+<button class="small" onclick="resetCount()">Reset</button>
+
+<button class="small" onclick="toggleVibration()" id="vibration">Vibration: ON</button>
+
+</div>
+
+<footer>Remember Allah in every moment.</footer>
+
+<script>
+
+const adhkar=[
+
+["سُبْحَانَ اللَّهِ","Glory be to Allah"],
+
+["الْحَمْدُ لِلَّهِ","All praise belongs to Allah"],
+
+["اللَّهُ أَكْبَرُ","Allah is the Greatest"],
+
+["أَسْتَغْفِرُ اللَّهَ","I seek forgiveness from Allah"],
+
+["اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ","O Allah, send blessings upon Muhammad"]
+
+];
+
+let counts=JSON.parse(localStorage.getItem("dhikrCounts")||"[0,0,0,0,0]");
+
+let targets=JSON.parse(localStorage.getItem("dhikrTargets")||"[33,33,33,100,100]");
+
+let selected=0;
+
+let vibration=true;
+
+function save(){
+
+localStorage.setItem("dhikrCounts",JSON.stringify(counts));
+
+localStorage.setItem("dhikrTargets",JSON.stringify(targets));
+
+}
+
+function update(){
+
+document.getElementById("count").textContent=counts[selected];
+
+document.getElementById("goal").textContent=targets[selected];
+
+document.getElementById("arabic").textContent=adhkar[selected][0];
+
+document.getElementById("translation").textContent=adhkar[selected][1];
+
+document.getElementById("bar").style.width=
+
+Math.min(100,counts[selected]/targets[selected]*100)+"%";
+
+}
+
+function increment(){
+
+counts[selected]++;
+
+save();
+
+update();
+
+if(vibration&&navigator.vibrate)navigator.vibrate(20);
+
+}
+
+function changeDhikr(){
+
+selected=Number(document.getElementById("dhikr").value);
+
+update();
+
+}
+
+function resetCount(){
+
+if(confirm("Reset this Dhikr counter?")){
+
+counts[selected]=0;save();update();
+
+}
+
+}
+
+function setTarget(){
+
+let value=prompt("Enter your Dhikr target:",targets[selected]);
+
+if(value===null)return;
+
+let n=Number(value);
+
+if(Number.isInteger(n)&&n>0&&n<=1000000){
+
+targets[selected]=n;save();update();
+
+}else alert("Enter a valid positive number.");
+
+}
+
+function toggleVibration(){
+
+vibration=!vibration;
+
+document.getElementById("vibration").textContent=
+
+"Vibration: "+(vibration?"ON":"OFF");
+
+}
+
+update();
+
+</script>
+
+</body>
+
+</html>
