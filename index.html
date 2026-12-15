@@ -594,6 +594,34 @@ select {
 
 }
 
+.reset-progress {
+
+  width: 100%;
+
+  margin-top: 15px;
+
+  padding: 12px;
+
+  border: 1px solid var(--line);
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,.035);
+
+  color: var(--gold-light);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+}
+
+.reset-progress:active {
+
+  background: rgba(216,183,106,.12);
+
+}
+
 @media (max-width: 360px) {
 
   .tap-button {
@@ -620,125 +648,131 @@ select {
 
 <div class="app">
 
-  <header class="header">
+<header class="header">
 
-    <div class="brand">Dhikr</div>
+  <div class="brand">Dhikr</div>
 
-    <div class="subtitle">Remember Allah</div>
+  <div class="subtitle">Remember Allah</div>
 
-    <div class="ornament"></div>
+  <div class="ornament"></div>
 
-  </header>
+</header>
 
-  <main>
+<main>
 
-    <section class="card">
+<section class="card">
 
-      <div class="section-label">Choose your Dhikr</div>
+  <div class="section-label">Choose your Dhikr</div>
 
-      <div class="select-wrap">
+  <div class="select-wrap">
 
-        <select id="dhikrSelect" aria-label="Choose Dhikr">
+    <select id="dhikrSelect" aria-label="Choose Dhikr">
 
-          <option value="0">SubhanAllah</option>
+      <option value="0">SubhanAllah</option>
 
-          <option value="1">Alhamdulillah</option>
+      <option value="1">Alhamdulillah</option>
 
-          <option value="2">Allahu Akbar</option>
+      <option value="2">Allahu Akbar</option>
 
-          <option value="3">Astaghfirullah</option>
+      <option value="3">Astaghfirullah</option>
 
-          <option value="4">Salawat</option>
+      <option value="4">Salawat</option>
 
-        </select>
+    </select>
 
-      </div>
+  </div>
 
-      <div class="arabic" id="arabicText">سُبْحَانَ اللَّهِ</div>
+  <div class="arabic" id="arabicText">سُبْحَانَ اللَّهِ</div>
 
-      <div class="meaning" id="meaningText">Glory be to Allah</div>
+  <div class="meaning" id="meaningText">Glory be to Allah</div>
 
-      <div class="counter-area">
+  <div class="counter-area">
 
-        <div class="count-number" id="countNumber">0</div>
+    <div class="count-number" id="countNumber">0</div>
 
-        <div class="count-caption">Current Count</div>
+    <div class="count-caption">Current Count</div>
 
-      </div>
+  </div>
 
-      <div class="progress-info">
+  <div class="progress-info">
 
-        <span>Progress</span>
+    <span>Progress</span>
 
-        <strong id="progressText">0 / 33</strong>
+    <strong id="progressText">0 / 33</strong>
 
-      </div>
+  </div>
 
-      <div class="progress-track">
+  <div class="progress-track">
 
-        <div class="progress-fill" id="progressFill"></div>
+    <div class="progress-fill" id="progressFill"></div>
 
-      </div>
+  </div>
 
-      <div class="tap-area">
+  <div class="tap-area">
 
-        <button class="tap-button" id="tapButton" type="button">
+    <button class="tap-button" id="tapButton" type="button">
 
-          <span class="tap-main">TAP TO COUNT</span>
+      <span class="tap-main">TAP TO COUNT</span>
 
-          <span class="tap-small">REMEMBER ALLAH</span>
+      <span class="tap-small">REMEMBER ALLAH</span>
 
-        </button>
+    </button>
 
-      </div>
+  </div>
 
-      <div class="complete-message" id="completeMessage"></div>
+  <div class="complete-message" id="completeMessage"></div>
 
-      <div class="controls">
+  <div class="controls">
 
-        <button class="control-button" id="targetButton" type="button">
+    <button class="control-button" id="targetButton" type="button">
 
-          Set Target
+      Set Target
 
-          <span>Change count goal</span>
+      <span>Change count goal</span>
 
-        </button>
+    </button>
 
-        <button class="control-button" id="resetButton" type="button">
+    <button class="control-button" id="resetButton" type="button">
 
-          Reset Count
+      Reset Count
 
-          <span>Start again</span>
+      <span>Start again</span>
 
-        </button>
+    </button>
 
-      </div>
+  </div>
 
-      <label class="vibration">
+  <label class="vibration">
 
-        <input type="checkbox" id="vibrationToggle" checked>
+    <input type="checkbox" id="vibrationToggle" checked>
 
-        Vibration feedback
+    Vibration feedback
 
-      </label>
+  </label>
 
-    </section>
+</section>
 
-    <section class="card progress-card">
+<section class="card progress-card">
 
-      <div class="progress-title">MY PROGRESS</div>
+  <div class="progress-title">MY PROGRESS</div>
 
-      <div id="stats"></div>
+  <div id="stats"></div>
 
-    </section>
+  <button class="reset-progress" id="resetProgressButton" type="button">
 
-  </main>
+    Reset Progress
 
-  <footer class="footer">
+  </button>
 
-    MADE WITH CARE • FOR THE SAKE OF ALLAH
+</section>
 
-  </footer>
+</main>
+
+<footer class="footer">
+
+  MADE WITH CARE • FOR THE SAKE OF ALLAH
+
+</footer>
 
 </div>
 
@@ -808,7 +842,13 @@ const adhkars = [
 
 ];
 
+/* Current cycle counts */
+
 let counts = [0, 0, 0, 0, 0];
+
+/* Permanent accumulated progress */
+
+let totals = [0, 0, 0, 0, 0];
 
 let targets = adhkars.map(item => item.target);
 
@@ -829,6 +869,16 @@ function loadData() {
       if (Array.isArray(saved.counts) && saved.counts.length === 5) {
 
         counts = saved.counts.map(n => Math.max(0, Number(n) || 0));
+
+      }
+
+      if (Array.isArray(saved.totals) && saved.totals.length === 5) {
+
+        totals = saved.totals.map(n => Math.max(0, Number(n) || 0));
+
+      } else if (Array.isArray(saved.counts) && saved.counts.length === 5) {
+
+        totals = saved.counts.map(n => Math.max(0, Number(n) || 0));
 
       }
 
@@ -865,6 +915,8 @@ function saveData() {
   localStorage.setItem("dhikrData", JSON.stringify({
 
     counts,
+
+    totals,
 
     targets,
 
@@ -914,7 +966,7 @@ function renderStats() {
 
       <span>${item.name}</span>
 
-      <strong>${counts[index]} / ${targets[index]}</strong>
+      <strong>${totals[index]}</strong>
 
     </div>
 
@@ -940,6 +992,8 @@ function countDhikr() {
 
   counts[current]++;
 
+  totals[current]++;
+
   vibrate();
 
   saveData();
@@ -956,7 +1010,35 @@ function countDhikr() {
 
     setTimeout(() => {
 
-      current = (current + 1) % adhkars.length;
+      if (current === adhkars.length - 1) {
+
+        /*
+
+          Full five-Dhikr cycle completed.
+
+          Reset all current round counts together.
+
+          Accumulated progress totals remain unchanged.
+
+        */
+
+        counts = [0, 0, 0, 0, 0];
+
+        current = 0;
+
+      } else {
+
+        /*
+
+          Move to the next Dhikr.
+
+          Keep completed counts until the full cycle ends.
+
+        */
+
+        current++;
+
+      }
 
       advancing = false;
 
@@ -1016,6 +1098,8 @@ document.getElementById("targetButton").addEventListener("click", function() {
 
 });
 
+/* Reset only the selected Dhikr's current count */
+
 document.getElementById("resetButton").addEventListener("click", function() {
 
   counts[current] = 0;
@@ -1023,6 +1107,24 @@ document.getElementById("resetButton").addEventListener("click", function() {
   advancing = false;
 
   document.getElementById("completeMessage").textContent = "";
+
+  saveData();
+
+  render();
+
+});
+
+/* Reset accumulated progress only when requested */
+
+document.getElementById("resetProgressButton").addEventListener("click", function() {
+
+  if (!confirm("Are you sure you want to reset all your progress?")) {
+
+    return;
+
+  }
+
+  totals = [0, 0, 0, 0, 0];
 
   saveData();
 
