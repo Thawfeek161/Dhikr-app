@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhikr Reel Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071c17;--panel:#0d2921;--panel2:#12362b;--gold:#d8b76a;--muted:#a9b8ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e7;font-family:'DM Sans',sans-serif;padding:22px 14px 40px}
+main{max-width:650px;margin:auto}h1{font-family:'Amiri',serif;color:var(--gold);font-size:34px;margin:4px 0;text-align:center} .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:22px}
+.panel{background:var(--panel);border:1px solid #285344;border-radius:17px;padding:17px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--gold);margin:12px 0 7px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #355b4d;background:#071c17;color:#fff;font:inherit}
+button{border:0;border-radius:12px;background:var(--gold);color:#17231b;padding:13px 18px;font-weight:700;font-size:15px;width:100%;margin-top:15px}
+button:disabled{opacity:.55}small,.hint{color:var(--muted);font-size:12px;line-height:1.5}
+#preview{width:100%;max-width:270px;aspect-ratio:9/16;display:block;margin:16px auto 0;border-radius:14px;border:1px solid #446653;background:#071c17}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#status{text-align:center;color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
+</style>
+</head>
+<body><main>
+<h1>Dhikr Reel Studio</h1><div class="sub">Create a calm, elegant 9:16 Dhikr reel</div>
+<div class="panel">
+<label>Visual style</label><select id="style"><option value="cinematic">Cinematic gold</option><option value="minimal">Minimal & calm</option></select>
+<label>Arabic Dhikr</label><input id="arabic" dir="rtl" value="سُبْحَانَ اللَّهِ">
+<label>Transliteration</label><input id="trans" value="Subhanallah">
+<label>Meaning</label><input id="meaning" value="Glory be to Allah">
+<div class="row"><div><label>Reel duration</label><select id="duration"><option>15</option><option>10</option><option>20</option><option>30</option></select></div><div><label>Count target</label><select id="target"><option>33</option></select></div></div>
+<label>Footer (optional)</label><input id="footer" value="Remember Allah">
+<button id="generate">Generate 33-count video</button>
+<div id="status">Preview animates from 1 to 33. Video is silent.</div>
+<canvas id="preview" width="540" height="960"></canvas>
+<button id="download" disabled>Download video</button>
+<p class="hint">Tip: Open this page in Safari. Video format depends on your browser (MP4 or WebM).</p>
+</div></main>
+<script>
+const c=document.getElementById('preview'),x=c.getContext('2d');let stream,rec,chunks=[],raf=0,recorded=false;
+const $=id=>document.getElementById(id);
+function draw(t,progress){
+ const w=c.width,h=c.height,cin=$('style').value==='cinematic',gold='#d8b76a';
+ x.fillStyle='#071c17';x.fillRect(0,0,w,h);
+ let g=x.createRadialGradient(w/2,h*.42,10,w/2,h*.42,w*.8);g.addColorStop(0,cin?'#174333':'#102c23');g.addColorStop(1,'#071c17');x.fillStyle=g;x.fillRect(0,0,w,h);
+ // drifting gold particles
+ if(cin){for(let i=0;i<42;i++){let px=(i*83+Math.sin(t*.0005+i)*28)%w, py=(h-((t*.025+i*97)%(h+80)));x.globalAlpha=.18+.35*((i%5)/5);x.fillStyle=gold;x.beginPath();x.arc(px,py,1.5+(i%3),0,Math.PI*2);x.fill()}x.globalAlpha=1}
+ x.textAlign='center';x.fillStyle=gold;x.font='24px "DM Sans"';x.fillText('✦  DHIKR  ✦',w/2,145);
+ x.fillStyle='#f8f3e8';x.font='48px Amiri, serif';x.fillText($('arabic').value,w/2,365+Math.sin(t/500)*3);
+ x.fillStyle=gold;x.font='25px "DM Sans"';x.fillText($('trans').value,w/2,430);
+ x.fillStyle='#c4d0c7';x.font='20px "DM Sans"';x.fillText($('meaning').value,w/2,475);
+ // circular count progress
+ let cx=w/2,cy=625,r=76; x.lineWidth=5;x.strokeStyle='#345647';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
+ x.strokeStyle=gold;x.lineCap='round';x.beginPath();x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*progress);x.stroke();x.lineCap='butt';
+ let count=Math.min(33,Math.max(1,Math.ceil(progress*33)));
+ x.fillStyle='#fff7e8';x.font='bold 55px "DM Sans"';x.fillText(String(count),cx,cy+18);
+ x.fillStyle=gold;x.font='17px "DM Sans"';x.fillText('33',cx,cy+112);
+ x.fillStyle='#a9b8ae';x.font='17px "DM Sans"';x.fillText($('footer').value,w/2,825);
+ x.fillStyle='#7f9b8c';x.font='14px "DM Sans"';x.fillText('PAUSE • BREATHE • REMEMBER',w/2,875);
+}
+function previewLoop(now){draw(now||0,.33);raf=requestAnimationFrame(previewLoop)}previewLoop(0);
+$('generate').onclick=()=>{
+ if(!c.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try a recent Safari/Chrome.';return}
+ $('generate').disabled=true;$('download').disabled=true;$('status').textContent='Generating 33-count video…';
+ cancelAnimationFrame(raf);let duration=Number($('duration').value)*1000,start=performance.now();
+ stream=c.captureStream(30);chunks=[];
+ let mime=['video/mp4;codecs=h264','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+ try{rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){$('status').textContent='Could not start video recording in this browser.';$('generate').disabled=false;return}
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{let type=rec.mimeType||'video/webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dhikr-33-count.'+(type.includes('mp4')?'mp4':'webm');a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('status').textContent='Video ready. If it did not download, tap Download video.';$('download').onclick=()=>{let b=document.createElement('a');b.href=url;b.download=a.download;b.click()};$('download').disabled=false;$('generate').disabled=false};
+ rec.start(250);
+ function frame(now){let p=Math.min(1,(now-start)/duration);draw(now,p);if(p<1)requestAnimationFrame(frame);else{draw(now,1);setTimeout(()=>rec.stop(),500)}}
+ requestAnimationFrame(frame);
+};
+</script></body></html>
