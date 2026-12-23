@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dhikr Reel Studio — Pearl Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px 14px 36px;background:#080808;color:#f3eee8;font-family:'DM Sans',sans-serif}
+main{max-width:620px;margin:auto}h1{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:3px;color:#e5d7c8;font-size:30px;margin:6px 0}
+.sub{text-align:center;color:#9c9289;font-size:12px;letter-spacing:1px;margin-bottom:20px}
+.panel{background:#111;border:1px solid #292522;border-radius:15px;padding:16px;margin:14px 0}
+label{display:block;color:#c9b9a8;font-size:12px;margin:12px 0 6px;letter-spacing:.5px}
+input,select{width:100%;background:#090909;color:#f5eee8;border:1px solid #39332e;border-radius:9px;padding:12px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;border:0;border-radius:10px;padding:13px;margin-top:14px;background:#d6c4b0;color:#171311;font-weight:700;font-size:14px}
+button:disabled{opacity:.5}#preview{width:min(100%,300px);height:auto;display:block;margin:17px auto 0;border:1px solid #36302a;border-radius:8px;background:#000}
+#status{text-align:center;color:#d5c3ae;font-size:12px;min-height:18px;margin-top:10px}
+.hint{font-size:11px;color:#938a82;line-height:1.5}
+</style></head>
+<body><main>
+<h1>DHIKR REEL STUDIO</h1><div class="sub">PEARL EDITION · MINIMAL TASBEEH REEL</div>
+<div class="panel">
+<label>Dhikr label</label><input id="brand" value="DAANA · PEARL">
+<label>English meaning</label><input id="meaning" value="I seek Allah’s forgiveness">
+<label>Arabic Dhikr</label><input id="arabic" dir="rtl" value="أَسْتَغْفِرُ اللّٰه">
+<label>Transliteration</label><input id="trans" value="ASTAGHFIRULLAH">
+<label>Footer</label><input id="footer" value="REMEMBER ALLAH">
+<div class="row"><div><label>Video duration</label><select id="duration"><option>15</option><option>20</option><option>30</option><option>10</option></select></div><div><label>Count</label><select id="target"><option value="33">33</option></select></div></div>
+<button id="generate">Generate pearl-style reel</button>
+<div id="status">Animated pearl tasbeeh · Count 1–33 · Silent video</div>
+<canvas id="preview" width="540" height="960"></canvas>
+<button id="download" disabled>Download video</button>
+<p class="hint">For best results, open this page in Safari. The downloaded format (MP4/WebM) depends on browser support.</p>
+</div></main>
+<script>
+const c=document.getElementById('preview'),ctx=c.getContext('2d');let rec,chunks=[],videoUrl='';
+const $=id=>document.getElementById(id);
+function pearl(x,y,r,phase=0){
+ const g=ctx.createRadialGradient(x-r*.34+phase,y-r*.42,r*.04,x,y,r*1.15);
+ g.addColorStop(0,'#fffef5');g.addColorStop(.18,'#e9e2d5');g.addColorStop(.48,'#bfb7aa');g.addColorStop(.76,'#77736d');g.addColorStop(1,'#252321');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='rgba(255,248,231,.25)';ctx.lineWidth=1.2;ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.34)';ctx.beginPath();ctx.ellipse(x-r*.28,y-r*.35,r*.18,r*.09,-.5,0,Math.PI*2);ctx.fill();
+}
+function draw(time,p){
+ const w=540,h=960;ctx.fillStyle='#030303';ctx.fillRect(0,0,w,h);
+ // subtle black vignette
+ const vg=ctx.createRadialGradient(270,460,80,270,460,620);vg.addColorStop(0,'rgba(28,25,22,.16)');vg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+ const count=Math.min(33,Math.max(1,Math.ceil(p*33)));
+ const beadX=405, beadR=50, spacing=132, phase=time*.001;
+ // strand and a moving loop of pearls down the right edge
+ ctx.strokeStyle='#a99a87';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(beadX,90);ctx.lineTo(beadX,890);ctx.stroke();
+ ctx.strokeStyle='rgba(245,232,210,.45)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(beadX-2,90);ctx.lineTo(beadX-2,890);ctx.stroke();
+ for(let i=0;i<9;i++){
+   let yy= -35 + ((i*spacing + (time*.055))%(h+150));
+   // Keep beads moving gently upward like a tasbeeh strand passing through
+   pearl(beadX,yy,beadR,Math.sin(phase+i)*2);
+ }
+ // tiny knot detail near bottom
+ ctx.fillStyle='#c9b9a8';ctx.beginPath();ctx.arc(beadX,900,5,0,Math.PI*2);ctx.fill();
+ ctx.textAlign='left';
+ ctx.fillStyle='#c9b9a8';ctx.font='500 17px "DM Sans"';ctx.letterSpacing='4px';ctx.fillText($('brand').value.toUpperCase(),32,158);
+ ctx.fillStyle='#d9cec2';ctx.font='italic 28px "Cormorant Garamond",serif';ctx.fillText($('meaning').value,32,300);
+ ctx.fillStyle='#f0e9df';ctx.font='56px Amiri,serif';ctx.fillText($('arabic').value,32,385);
+ ctx.fillStyle='#c5b7a8';ctx.font='500 16px "DM Sans"';ctx.letterSpacing='3px';ctx.fillText($('trans').value.toUpperCase(),58,455);
+ ctx.fillStyle='#eee5da';ctx.font='112px "Cormorant Garamond",serif';ctx.fillText(String(count),118,635);
+ ctx.fillStyle='#bcae9f';ctx.font='17px "DM Sans"';ctx.letterSpacing='4px';ctx.fillText('OF 33',137,680);
+ // three delicate diamond marks
+ ctx.strokeStyle='#c7b8a8';ctx.lineWidth=1.5;
+ for(let i=0;i<3;i++){let xx=145+i*34;ctx.save();ctx.translate(xx,720);ctx.rotate(Math.PI/4);ctx.strokeRect(-5,-5,10,10);ctx.restore()}
+ ctx.fillStyle='#746b62';ctx.font='13px "DM Sans"';ctx.letterSpacing='3px';ctx.fillText($('footer').value.toUpperCase(),32,870);
+}
+draw(0,0.03);
+$('generate').onclick=()=>{
+ if(!c.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try a recent Safari.';return}
+ $('generate').disabled=true;$('download').disabled=true;$('status').textContent='Creating your 33-count pearl reel…';
+ const duration=Number($('duration').value)*1000,stream=c.captureStream(30);chunks=[];
+ const mime=['video/mp4;codecs=h264','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+ try{rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){$('status').textContent='Could not start recording in this browser.';$('generate').disabled=false;return}
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{
+   const type=rec.mimeType||'video/webm',blob=new Blob(chunks,{type});videoUrl=URL.createObjectURL(blob);
+   const ext=type.includes('mp4')?'mp4':'webm';
+   const a=document.createElement('a');a.href=videoUrl;a.download='dhikr-pearl-33.'+ext;a.click();
+   $('download').onclick=()=>{const b=document.createElement('a');b.href=videoUrl;b.download='dhikr-pearl-33.'+ext;b.click()};
+   $('download').disabled=false;$('generate').disabled=false;$('status').textContent='Your pearl-style reel is ready.';
+ };
+ rec.start(250);const start=performance.now();
+ function animate(now){const p=Math.min(1,(now-start)/duration);draw(now,p);if(p<1)requestAnimationFrame(animate);else{draw(now,1);setTimeout(()=>rec.stop(),500)}}
+ requestAnimationFrame(animate);
+};
+</script></body></html>
