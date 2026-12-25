@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071c17">
+<title>Noor Nest — 3D Pearl Tasbeeh Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071c17;--panel:#0d2921;--panel2:#12362b;--gold:#d8b76a;--gold-light:#f0d99a;--white:#f4f1e8;--muted:#9bafa4;--line:rgba(216,183,106,.2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}body{padding:22px 16px 36px;background:radial-gradient(ellipse at 50% 0%,#174334 0%,transparent 48%),linear-gradient(160deg,#071c17,#061510)}main{max-width:520px;margin:auto}.header{text-align:center;padding:10px 0 20px}.brand{color:var(--gold-light);font-size:25px;font-weight:700;letter-spacing:1.5px}.subtitle{color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:7px;text-transform:uppercase}.ornament{width:76px;height:1px;margin:17px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.panel{background:linear-gradient(145deg,rgba(18,54,43,.96),rgba(9,34,27,.98));border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 55px rgba(0,0,0,.22)}.section-label{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2.5px;text-align:center;text-transform:uppercase;margin:3px 0 12px}#scene{width:100%;height:min(64vh,520px);min-height:340px;display:block;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#174334,#071c17 72%);touch-action:pan-y} .hint{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin:12px 5px 3px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}button{border:1px solid var(--line);border-radius:12px;padding:13px 10px;background:#12362b;color:var(--gold-light);font:600 12px 'DM Sans',sans-serif}button:active{background:#1a4939}.note{font-size:11px;line-height:1.6;color:#a9b9af;margin:14px 3px 2px}.status{text-align:center;color:var(--gold-light);font-size:11px;min-height:17px;margin-top:10px}.footer{text-align:center;color:#71877c;font-size:9px;letter-spacing:1.8px;margin:20px 0 0}
+</style>
+</head>
+<body><main>
+<header class="header"><div class="brand">Noor Nest</div><div class="subtitle">3D Pearl Tasbeeh · First Look</div><div class="ornament"></div></header>
+<section class="panel"><div class="section-label">Pearl Tasbeeh Preview</div><div id="scene" aria-label="Interactive three-dimensional pearl tasbeeh preview"></div><p class="hint">Drag to rotate · Pinch or use two fingers to zoom<br>33 individual pearl beads on a curved strand</p><div class="controls"><button id="reset">Reset view</button><button id="spin">Auto rotate: Off</button></div><div class="status" id="status">Loading 3D pearl scene…</div><p class="note">This is the first visual prototype. Please judge the pearl material, realistic depth, bead spacing and overall look before we build the counting animation and video export.</p></section>
+<footer class="footer">MADE WITH CARE · FOR THE SAKE OF ALLAH</footer>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const host=document.getElementById('scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#0b241d');
+const camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,1.2,10.8);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe9f4ed,0x20372d,2.0));
+const key=new THREE.DirectionalLight(0xfff0d2,3.2);key.position.set(-4,6,7);scene.add(key);
+const rim=new THREE.DirectionalLight(0xb9e8d9,2.1);rim.position.set(5,2,-5);scene.add(rim);
+const fill=new THREE.PointLight(0xd8b76a,22,18);fill.position.set(0,-3,5);scene.add(fill);
+const group=new THREE.Group();scene.add(group);
+// A gently curved open loop, arranged as a close-up strand rather than a tiny full-circle necklace.
+const points=[];const beadCount=33;const rx=3.25,ry=3.75;
+for(let i=0;i<=240;i++){const t=(i/240)*Math.PI*1.72+Math.PI*.14;points.push(new THREE.Vector3(rx*Math.cos(t),ry*Math.sin(t),.22*Math.sin(t*2)));}
+const curve=new THREE.CatmullRomCurve3(points);const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,300,.035,10,false),new THREE.MeshStandardMaterial({color:0xb59a62,metalness:.72,roughness:.28}));group.add(tube);
+const pearlGeo=new THREE.SphereGeometry(.235,48,40);
+const pearlMat=new THREE.MeshPhysicalMaterial({color:0xf2eadc,metalness:.12,roughness:.17,clearcoat:1,clearcoatRoughness:.08,iridescence:.42,iridescenceIOR:1.32,iridescenceThicknessRange:[280,520],specularIntensity:1,specularColor:0xffffff});
+const beads=[];
+for(let i=0;i<beadCount;i++){
+ const t=.035+(i/(beadCount-1))*.93;const p=curve.getPoint(t);const bead=new THREE.Mesh(pearlGeo,pearlMat);bead.position.copy(p);bead.scale.setScalar(1+(Math.sin(i*2.13)*.012));bead.userData.base=p.clone();group.add(bead);beads.push(bead);
+ // tiny warm spacer ring at each bead junction
+ const tangent=curve.getTangent(t).normalize();const ring=new THREE.Mesh(new THREE.TorusGeometry(.242,.012,8,32),new THREE.MeshStandardMaterial({color:0xc8ad72,metalness:.82,roughness:.3}));ring.position.copy(p);ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),tangent);group.add(ring);
+}
+// Decorative larger imam bead and understated tassel detail at the lower end.
+const imam=new THREE.Mesh(new THREE.SphereGeometry(.31,48,40),new THREE.MeshPhysicalMaterial({color:0xd8c69b,metalness:.22,roughness:.19,clearcoat:1,clearcoatRoughness:.08}));const end=curve.getPoint(.99);imam.position.copy(end).multiplyScalar(1.12);group.add(imam);
+const tasselMat=new THREE.MeshStandardMaterial({color:0xb99b5f,metalness:.65,roughness:.38});for(let j=0;j<7;j++){const strand=new THREE.Mesh(new THREE.CylinderGeometry(.009,.014,.55,8),tasselMat);strand.position.set(imam.position.x+(j-3)*.035,imam.position.y-.42,imam.position.z);strand.rotation.z=(j-3)*.045;group.add(strand)}
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=7;controls.maxDistance=15;controls.target.set(0,0,0);controls.enablePan=false;controls.autoRotate=false;controls.autoRotateSpeed=.65;
+let spin=false;document.getElementById('spin').addEventListener('click',()=>{spin=!spin;controls.autoRotate=spin;document.getElementById('spin').textContent='Auto rotate: '+(spin?'On':'Off')});
+document.getElementById('reset').addEventListener('click',()=>{camera.position.set(0,1.2,10.8);controls.target.set(0,0,0);controls.update();});
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();beads.forEach((b,i)=>{b.position.y=b.userData.base.y+Math.sin(t*1.1+i*.24)*.008;b.rotation.y=Math.sin(t*.5+i)*.025});controls.update();renderer.render(scene,camera)}
+try{animate();document.getElementById('status').textContent='3D preview ready · 33 pearls';}catch(e){document.getElementById('status').textContent='Could not start the 3D preview on this browser.';}
+</script>
+</body></html>
